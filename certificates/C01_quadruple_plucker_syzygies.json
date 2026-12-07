@@ -1,0 +1,170 @@
+{
+  "certificate": "C01",
+  "convex4_patterns": 4,
+  "exact_z_quadruples_verified": 1891,
+  "interior_triangle_patterns": 4,
+  "total_patterns": 16,
+  "truth_table": [
+    {
+      "is_convex4": true,
+      "packet4": true,
+      "pattern": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": true,
+      "pattern": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "is_convex4": true,
+      "packet4": true,
+      "pattern": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": true,
+      "pattern": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": true,
+      "pattern": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "is_convex4": true,
+      "packet4": true,
+      "pattern": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": false,
+      "pattern": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "is_convex4": false,
+      "packet4": true,
+      "pattern": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "is_convex4": true,
+      "packet4": true,
+      "pattern": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "valid_signotope_patterns": 8
+}

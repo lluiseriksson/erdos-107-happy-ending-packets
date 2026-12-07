@@ -1,0 +1,31 @@
+{
+  "census": {
+    "3": {
+      "all_signotopes": 2,
+      "avoid_convex4": 2,
+      "avoid_convex5": 2
+    },
+    "4": {
+      "all_signotopes": 8,
+      "avoid_convex4": 4,
+      "avoid_convex5": 8
+    },
+    "5": {
+      "all_signotopes": 62,
+      "avoid_convex4": 0,
+      "avoid_convex5": 54
+    },
+    "6": {
+      "all_signotopes": 908,
+      "avoid_convex4": 0,
+      "avoid_convex5": 496
+    },
+    "7": {
+      "all_signotopes": 24698,
+      "avoid_convex4": 0,
+      "avoid_convex5": 4262
+    }
+  },
+  "certificate": "C02",
+  "oeis_match": "A006245"
+}

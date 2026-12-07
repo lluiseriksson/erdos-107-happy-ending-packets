@@ -1,0 +1,45 @@
+{
+  "N": 8,
+  "certificate": "C04",
+  "convex4_count": 38,
+  "convex5_count": 0,
+  "dp_max_convex_gon": 4,
+  "max_abs_det": 2136420,
+  "min_abs_det": 20,
+  "points": [
+    [
+      0,
+      0
+    ],
+    [
+      165,
+      1980
+    ],
+    [
+      170,
+      1984
+    ],
+    [
+      175,
+      1984
+    ],
+    [
+      330,
+      7920
+    ],
+    [
+      335,
+      7920
+    ],
+    [
+      340,
+      7924
+    ],
+    [
+      495,
+      17820
+    ]
+  ],
+  "quads_packet4_verified": 70,
+  "triples_nonzero": 56
+}

@@ -1,0 +1,15 @@
+{
+  "N": 9,
+  "avoid_k": 5,
+  "certificate": "C05",
+  "clauses": 1639,
+  "independent_drat_check": {
+    "deletion_steps": 1298,
+    "derived_empty_clause": true,
+    "rat_steps": 0,
+    "rup_steps": 2713
+  },
+  "sat_result": "UNSAT",
+  "total_proof_lines": 4011,
+  "vars": 210
+}

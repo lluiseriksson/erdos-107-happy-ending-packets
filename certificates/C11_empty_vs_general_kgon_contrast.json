@@ -1,0 +1,18 @@
+{
+  "certificate": "C11",
+  "es16_4gons": {
+    "empty": 164,
+    "general": 1119,
+    "nonempty": 955
+  },
+  "es16_5gons": {
+    "empty": 42,
+    "general": 802,
+    "nonempty": 760
+  },
+  "es8_4gons": {
+    "empty": 11,
+    "general": 38,
+    "nonempty": 27
+  }
+}

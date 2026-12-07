@@ -1,0 +1,10 @@
+{
+  "N": 8,
+  "certificate": "C06",
+  "clauses": 897,
+  "geom_es8_convex4_count": 38,
+  "sat_convex4_count": 25,
+  "sat_convex5_count": 0,
+  "triple_bitstring": "11100000000000000000000000000000010010110111110101101100",
+  "vars": 126
+}

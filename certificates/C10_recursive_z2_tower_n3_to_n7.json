@@ -1,0 +1,40 @@
+{
+  "certificate": "C10",
+  "tower": [
+    {
+      "N": 2,
+      "dp_max_convex_gon": 2,
+      "expected_2_pow": 2,
+      "max_abs_coord": 36,
+      "n": 3
+    },
+    {
+      "N": 4,
+      "dp_max_convex_gon": 3,
+      "expected_2_pow": 4,
+      "max_abs_coord": 384,
+      "n": 4
+    },
+    {
+      "N": 8,
+      "dp_max_convex_gon": 4,
+      "expected_2_pow": 8,
+      "max_abs_coord": 17820,
+      "n": 5
+    },
+    {
+      "N": 16,
+      "dp_max_convex_gon": 5,
+      "expected_2_pow": 16,
+      "max_abs_coord": 4691520,
+      "n": 6
+    },
+    {
+      "N": 32,
+      "dp_max_convex_gon": 6,
+      "expected_2_pow": 32,
+      "max_abs_coord": 1829927400,
+      "n": 7
+    }
+  ]
+}

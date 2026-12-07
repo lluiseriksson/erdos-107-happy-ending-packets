@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{\textbf{Constructive Signotope Packets, Exact DRAT Refutations, and Integer $2^{n-2}$-Point Extremal Realizations for Erd\H{o}s Problem \#107}}
+\author{Llu\'is Eriksson (MSI Frontier Research)}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem \#107 (the Happy Ending Problem) conjectures that every planar point set in general position of size $f(n) = 2^{n-2}+1$ contains $n$ points in convex position. In automated proof synthesis (\texttt{Erdos107.erdos\_107}), planar determinant signs over $x$-sorted tuples reduce to Boolean 3-uniform hypergraphs satisfying a disjunctive 4-tuple packet predicate. Here we present an end-to-end constructive formalization and exact zero-float verification pipeline: (1) an \texttt{Init}-only Lean~4.36.0 development (zero \texttt{sorry}, zero \texttt{Classical.choice}) deriving the 4-point Pl\"ucker syzygy and $x$-gap monotonicity identities that prove geometric point sets satisfy the 8-pattern rank-3 signotope packet axiom, along with kernel-verified integer realizations for $N=4, 8, 16$ (560 nonzero determinants and 8,008 hexagon checks with zero axioms); (2) an AST-pure zero-float Python verifier emitting 16 SHA-256 certificates (\texttt{C01}--\texttt{C16}) including an independent pure-integer DRAT proof checker confirming $f_{\mathrm{sig}}(4)=5$ and $f_{\mathrm{sig}}(5)=9$ solely via RUP steps; and (3) a telescopic block analysis certifying exact $2^{n-2}$-point $\mathbb{Z}^2$ realizations up to $N=32$ ($n=7$).
+\end{abstract}
+
+\section{Algebraic Bridge from Planar Determinants to Signotope Packets}
+Let $P_0, \dots, P_{N-1} \in \mathbb{Z}^2$ satisfy strict $x$-monotonicity $x_0 < x_1 < \dots < x_{N-1}$ and general position ($\Delta(a,b,c) \neq 0$ for all $a < b < c$), where
+\[
+\Delta(a,b,c) = (x_b - x_a)(y_c - y_a) - (y_b - y_a)(x_c - x_a) = w(a,b) + w(b,c) + w(c,a)
+\]
+and $w(p,q) = x_p y_q - y_p x_q$. Define the orientation hypergraph $h(a,b,c) = \mathbf{1}[\Delta(a,b,c) > 0] \in \{\mathrm{F}, \mathrm{T}\}$.
+
+\begin{theorem}[Exact Pl\"ucker and Gap-Monotone Syzygies]\label{thm:plucker}
+For every $a,b,c,d \in \mathbb{Z}^2$,
+\begin{align}
+\Delta(a,b,c) + \Delta(a,c,d) &= \Delta(a,b,d) + \Delta(b,c,d), \label{eq:plucker}\\
+(x_c - x_b)\,\Delta(a,b,d) &= (x_d - x_b)\,\Delta(a,b,c) + (x_b - x_a)\,\Delta(b,c,d), \label{eq:gap1}\\
+(x_c - x_b)\,\Delta(a,c,d) &= (x_d - x_c)\,\Delta(a,b,c) + (x_c - x_a)\,\Delta(b,c,d). \label{eq:gap2}
+\end{align}
+\end{theorem}
+
+Identities~\eqref{eq:plucker}--\eqref{eq:gap2} are formally proved in Lean~4.36.0
+(\texttt{det2\_plucker}, \texttt{gap\_\-monotone\_id1}, and \texttt{gap\_\-monotone\_id2}) without external libraries or classical axioms. When $x_a < x_b < x_c < x_d$, all six $x$-gap weights in \eqref{eq:gap1}--\eqref{eq:gap2} are strictly positive: \eqref{eq:plucker} forbids alternating $(\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{F})$ and $(\mathrm{F},\mathrm{T},\mathrm{F},\mathrm{T})$, while \eqref{eq:gap1}--\eqref{eq:gap2} force $h_{abc} = h_{bcd} \implies h_{abd} = h_{acd} = h_{abc}$. Consequently, every quadruple $(h_{abc}, h_{abd}, h_{acd}, h_{bcd})$ satisfies the 3-disjunct rank-3 signotope packet predicate (\texttt{packet4}):
+\[
+(h_{abc}=h_{abd} \land h_{abd}=h_{acd}) \;\lor\; (h_{abc}=h_{abd} \land h_{acd}=h_{bcd}) \;\lor\; (h_{abd}=h_{acd} \land h_{acd}=h_{bcd}).
+\]
+
+\begin{proposition}[8/4/4 Convexity Dichotomy]\label{prop:dichotomy}
+Out of $2^4 = 16$ Boolean 4-tuples, exactly $8$ satisfy \texttt{packet4}. Within this valid class, a 4-tuple is convex ($\mathrm{IsConvex}_4 \iff h_{abc}=h_{abd} \land h_{acd}=h_{bcd}$) on exactly $4$ signatures $\{(\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{T}), (\mathrm{F},\mathrm{F},\mathrm{F},\mathrm{F}), (\mathrm{T},\mathrm{T},\mathrm{F},\mathrm{F}), (\mathrm{F},\mathrm{F},\mathrm{T},\mathrm{T})\}$, while the remaining $4$ signatures $\{(\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{F}), (\mathrm{F},\mathrm{F},\mathrm{F},\mathrm{T}), (\mathrm{T},\mathrm{F},\mathrm{F},\mathrm{F}), (\mathrm{F},\mathrm{T},\mathrm{T},\mathrm{T})\}$ correspond precisely to one point lying inside the triangle of the other three.
+\end{proposition}
+
+\section{Signotope Census, DRAT Refutations, and Cup-Cap Scaling}
+Using \texttt{packet4} and $\mathrm{IsConvex}_4$, we enumerate all rank-3 signotopes for $N \in \{3,4,5,6,7\}$ (\texttt{C02}, matching OEIS \texttt{A006245}: $2, 8, 62, 908, 24698$) and filter by convex $k$-gon avoidance. As shown in Figure~\ref{fig:landscape}, convex 4-gon-free signotopes vanish completely at $N=5$ ($4 \to 0$), and Lean's kernel confirms this exhaustively over all $2^{10}=1024$ 3-hypergraphs via binary tree reduction (\texttt{signotope\_n5\_no\_convex4\_free\_unsat}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_signotope_landscape_bounds.png}
+\caption{Panel A: Exponential combinatorial gap between the constructive Cup-Cap binomial bound $\mathrm{ES}(n,n) = \binom{2n-4}{n-2}+1$ and the conjectured optimal $2^{n-2}+1$ (\texttt{C12}). Panel B: Exact rank-3 signotope counts vs. convex 4-gon- and 5-gon-free subfamilies across $N=3..7$ (\texttt{C02}).}
+\label{fig:landscape}
+\end{figure}
+
+For $N=5, k=4$ (\texttt{C03}) and $N=9, k=5$ (\texttt{C05}), our AST-pure verifier encodes the signotope axioms with symmetry breaking $h(0,1,2)=\mathrm{T}$, solves via CaDiCaL~1.9.5 with proof logging, and replays every step independently with a zero-float DRAT checker down to the empty clause \texttt{[]}. Summary statistics appear in Table~\ref{tab:drat}. Thus $f_{\mathrm{sig}}(4) = 5$ and $f_{\mathrm{sig}}(5) = 9$ hold purely at the abstract signotope packet level without real-coordinate realizability.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Summary of Lean kernel checks, exact SAT witnesses, and independent pure-integer DRAT refutations.}
+\label{tab:drat}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Instance & $N$ & $k$ & Vars & Clauses & Result & RUP Steps & Deletions \\
+\midrule
+Signotope \texttt{C03} & 5 & 4 & 15 & 66 & UNSAT & 24 & 21 \\
+Signotope \texttt{C06} & 8 & 5 & 126 & 897 & SAT (25 4-gons) & --- & --- \\
+Signotope \texttt{C05} & 9 & 5 & 210 & 1,639 & UNSAT & 2,713 & 1,298 \\
+Signotope \texttt{C08} & 16 & 6 & 2,380 & 29,849 & SAT (0 6-gons) & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Lean~4, we constructively prove the Cup-Cap recurrence $\mathrm{ES}(r+1, s+1) = \mathrm{ES}(r, s+1) + \mathrm{ES}(r+1, s) - 1$ for $\mathrm{ES}(r,s) = \binom{r+s-4}{r-2}+1$ (\texttt{esBound\_recurrence}), the row-sum law $\sum_{k=0}^m \binom{m}{k} = 2^m$ (\texttt{binom\_\-row\_sum\_eq\_pow2}), and strict separation $2^{n-2}+1 < \mathrm{ES}(n,n)$ for all $n \ge 4$ via \texttt{esBound\_\-strict\_\-gap\_\-ge4}.
+
+\section{Parabolic-Cascade Integer Constructions up to \texorpdfstring{$N=32$}{N=32}}
+To prove $f(n) \ge 2^{n-2}+1$ constructively over $\mathbb{Z}^2$, we assemble $n-1$ recursive Cup-Cap avoiding blocks $B_i$ of size $\binom{n-2}{i}$ (avoiding $(i+2)$-cups and $(n-i)$-caps) along a steeply convex upward macro-parabola $(iD + \tilde{x},\, K i^2 D + \tilde{y})$ with $D = 3n\,w_{\max}$ and $K = 2 h_{\max} + 2$. Any convex subset contained inside one block $B_i$ satisfies $a + b - 2 \le (i+1) + (n-i-1) - 2 = n - 2$; any convex subset spanning blocks $i_0 < \dots < i_t$ contributes at most $i_0+1$ cup vertices in $B_{i_0}$, at most $1$ vertex per intermediate block $B_k$ ($i_0 < k < i_t$), and at most $n - i_t - 1$ cap vertices in $B_{i_t}$, telescoping identically to $(i_0+1) + (i_t-i_0-1) + (n-i_t-1) = n-1$ (\texttt{C13}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_es16_block_architecture.png}
+\caption{Panel A: Block geometry of our verified $N=16$ hexagon-free integer realization \texttt{es16} (\texttt{C07}), showing clusters $B_0,\dots,B_4$ along $y \approx K x^2$. Panel B: Cup-Cap table $\mathrm{ES}(r,s)$ heatmap (\texttt{C09}).}
+\label{fig:arch}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_drat_and_convex_hierarchy.png}
+\caption{Panel A: Empty vs.\ non-empty convex $k$-gon counts inside \texttt{es8} and \texttt{es16} (\texttt{C11}). Panel B: Zero-RAT DRAT refutation steps for $f_{\mathrm{sig}}(4)=5$ and $f_{\mathrm{sig}}(5)=9$ (\texttt{C03}, \texttt{C05}).}
+\label{fig:drat}
+\end{figure}
+
+Figure~\ref{fig:arch} visualizes the $N=16$ hexagon-free set (\texttt{C07}: $560$ nonzero determinants, $1,820$ \texttt{packet4} quadruples, $1,119$ 4-gons, $802$ 5-gons, and $0$ 6-gons), verified inside Lean's kernel by \texttt{geom\_\-n16\_\-exact\_\-witness} with zero axioms. Cross-validated $O(N^3)$ Cup-Cap dynamic programming (\texttt{C10}) confirms $\max\text{-gon}(32) = 6 < 7$ for \texttt{es32} ($4,960$ triples), while barycentric orientation testing (\texttt{C11}, Figure~\ref{fig:drat}) yields $11$ empty 4-gons in \texttt{es8} and $164$ empty 4-gons plus $42$ empty 5-gons in \texttt{es16}, matching Harborth's bound $g(4)=5$. All $16$ SHA-256 certificates pass 60 adversarial tests and unimodular $SL_2(\mathbb{Z})$ shear checks (\texttt{C16}).
+
+\end{document}

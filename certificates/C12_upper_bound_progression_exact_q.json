@@ -1,0 +1,105 @@
+{
+  "certificate": "C12",
+  "rows": [
+    {
+      "bit_len_conj": 2,
+      "bit_len_es": 2,
+      "es_binom_upper": 3,
+      "exact_ratio_den": 1,
+      "exact_ratio_num": 1,
+      "gap_es_minus_conj": 0,
+      "happy_ending_conj": 3,
+      "n": 3
+    },
+    {
+      "bit_len_conj": 3,
+      "bit_len_es": 3,
+      "es_binom_upper": 7,
+      "exact_ratio_den": 5,
+      "exact_ratio_num": 7,
+      "gap_es_minus_conj": 2,
+      "happy_ending_conj": 5,
+      "n": 4
+    },
+    {
+      "bit_len_conj": 4,
+      "bit_len_es": 5,
+      "es_binom_upper": 21,
+      "exact_ratio_den": 3,
+      "exact_ratio_num": 7,
+      "gap_es_minus_conj": 12,
+      "happy_ending_conj": 9,
+      "n": 5
+    },
+    {
+      "bit_len_conj": 5,
+      "bit_len_es": 7,
+      "es_binom_upper": 71,
+      "exact_ratio_den": 17,
+      "exact_ratio_num": 71,
+      "gap_es_minus_conj": 54,
+      "happy_ending_conj": 17,
+      "n": 6
+    },
+    {
+      "bit_len_conj": 6,
+      "bit_len_es": 8,
+      "es_binom_upper": 253,
+      "exact_ratio_den": 3,
+      "exact_ratio_num": 23,
+      "gap_es_minus_conj": 220,
+      "happy_ending_conj": 33,
+      "n": 7
+    },
+    {
+      "bit_len_conj": 7,
+      "bit_len_es": 10,
+      "es_binom_upper": 925,
+      "exact_ratio_den": 13,
+      "exact_ratio_num": 185,
+      "gap_es_minus_conj": 860,
+      "happy_ending_conj": 65,
+      "n": 8
+    },
+    {
+      "bit_len_conj": 8,
+      "bit_len_es": 12,
+      "es_binom_upper": 3433,
+      "exact_ratio_den": 129,
+      "exact_ratio_num": 3433,
+      "gap_es_minus_conj": 3304,
+      "happy_ending_conj": 129,
+      "n": 9
+    },
+    {
+      "bit_len_conj": 9,
+      "bit_len_es": 14,
+      "es_binom_upper": 12871,
+      "exact_ratio_den": 257,
+      "exact_ratio_num": 12871,
+      "gap_es_minus_conj": 12614,
+      "happy_ending_conj": 257,
+      "n": 10
+    },
+    {
+      "bit_len_conj": 10,
+      "bit_len_es": 16,
+      "es_binom_upper": 48621,
+      "exact_ratio_den": 9,
+      "exact_ratio_num": 853,
+      "gap_es_minus_conj": 48108,
+      "happy_ending_conj": 513,
+      "n": 11
+    },
+    {
+      "bit_len_conj": 11,
+      "bit_len_es": 18,
+      "es_binom_upper": 184757,
+      "exact_ratio_den": 1025,
+      "exact_ratio_num": 184757,
+      "gap_es_minus_conj": 183732,
+      "happy_ending_conj": 1025,
+      "n": 12
+    }
+  ]
+}

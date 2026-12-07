@@ -1,0 +1,113 @@
+{
+  "certificate": "C13",
+  "rows": [
+    {
+      "block_sizes": [
+        1,
+        1
+      ],
+      "max_cross_block_gon": 2,
+      "max_intra_block_gon": 1,
+      "n": 3,
+      "sum_sizes": 2
+    },
+    {
+      "block_sizes": [
+        1,
+        2,
+        1
+      ],
+      "max_cross_block_gon": 3,
+      "max_intra_block_gon": 2,
+      "n": 4,
+      "sum_sizes": 4
+    },
+    {
+      "block_sizes": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "max_cross_block_gon": 4,
+      "max_intra_block_gon": 3,
+      "n": 5,
+      "sum_sizes": 8
+    },
+    {
+      "block_sizes": [
+        1,
+        4,
+        6,
+        4,
+        1
+      ],
+      "max_cross_block_gon": 5,
+      "max_intra_block_gon": 4,
+      "n": 6,
+      "sum_sizes": 16
+    },
+    {
+      "block_sizes": [
+        1,
+        5,
+        10,
+        10,
+        5,
+        1
+      ],
+      "max_cross_block_gon": 6,
+      "max_intra_block_gon": 5,
+      "n": 7,
+      "sum_sizes": 32
+    },
+    {
+      "block_sizes": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6,
+        1
+      ],
+      "max_cross_block_gon": 7,
+      "max_intra_block_gon": 6,
+      "n": 8,
+      "sum_sizes": 64
+    },
+    {
+      "block_sizes": [
+        1,
+        7,
+        21,
+        35,
+        35,
+        21,
+        7,
+        1
+      ],
+      "max_cross_block_gon": 8,
+      "max_intra_block_gon": 7,
+      "n": 9,
+      "sum_sizes": 128
+    },
+    {
+      "block_sizes": [
+        1,
+        8,
+        28,
+        56,
+        70,
+        56,
+        28,
+        8,
+        1
+      ],
+      "max_cross_block_gon": 9,
+      "max_intra_block_gon": 8,
+      "n": 10,
+      "sum_sizes": 256
+    }
+  ]
+}

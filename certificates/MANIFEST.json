@@ -1,0 +1,71 @@
+{
+  "certificate_count": 16,
+  "certificates": {
+    "C01_quadruple_plucker_syzygies.json": {
+      "bytes": 2338,
+      "sha256": "bee724f2c1273271efddd5a2f241bda3b6f645a03667e1e3969e026882e00daa"
+    },
+    "C02_signotope_census_n3_to_n7.json": {
+      "bytes": 565,
+      "sha256": "8cd251786ff2bb8c95480137c0c4beb9f025ef037b6aa9b628ae8c3e14eee103"
+    },
+    "C03_n5_k4_unsat_drat_proof.json": {
+      "bytes": 707,
+      "sha256": "32830d7fcfc5cff51dbbf4136ec2e5552192fe696ea18c809f8f3889d8859f35"
+    },
+    "C04_n8_k5_exact_z2_realization.json": {
+      "bytes": 506,
+      "sha256": "9ba6ba2164edc347ff4e86f575d3ff4453301dd06bc01541c9b09143f272ba54"
+    },
+    "C05_n9_k5_unsat_drat_proof.json": {
+      "bytes": 280,
+      "sha256": "d666bdafd4ee1a4479b130b853833ebd98f854eeb21060c2cf79c3ddedeebd73"
+    },
+    "C06_n8_signotope_extremal_witness.json": {
+      "bytes": 237,
+      "sha256": "4cfd6c7b80b7aaa35012b890e4f13cbe86d6c00982e1e41178a8e5ee0e505fcf"
+    },
+    "C07_n16_k6_exact_z2_realization.json": {
+      "bytes": 876,
+      "sha256": "ef99c2ee1cf8d4565d5cf4a984f10b4ae3c4013cd0b3190f97379b3ee1789761"
+    },
+    "C08_n16_k6_signotope_sat_witness.json": {
+      "bytes": 682,
+      "sha256": "8e114df57842ce9f0dd015b8a94b534a1511bc354b9cbd4b77ee28e0ada65082"
+    },
+    "C09_es_cup_cap_pascal_table.json": {
+      "bytes": 3186,
+      "sha256": "f837d0d969cf81928bc3a5d0ac200968ce9468b257da4b7c7bb458abbe972e6e"
+    },
+    "C10_recursive_z2_tower_n3_to_n7.json": {
+      "bytes": 685,
+      "sha256": "0686bb45f93d8d4e70c09663cb4993473c82d88d85b253a626a123baec802fe1"
+    },
+    "C11_empty_vs_general_kgon_contrast.json": {
+      "bytes": 266,
+      "sha256": "e465a1f2f34c4eb789372ec463ff97adafafc632e5aeb35ac094bc1f21fdc850"
+    },
+    "C12_upper_bound_progression_exact_q.json": {
+      "bytes": 2306,
+      "sha256": "27ae4ce276c9e421ddf3ac4e1b2df35aa27ac9aaec1e1a9fd0c90e0b7987e350"
+    },
+    "C13_binomial_block_telescoping.json": {
+      "bytes": 1693,
+      "sha256": "6c7c882abfcb6fcdf1c73ee4177ab04c3e6e60a2e5ed734536eba731532d4d9f"
+    },
+    "C14_non_monotone_plucker_witnesses.json": {
+      "bytes": 701,
+      "sha256": "62a040479492edec094fce917f7f0b50c1c0186bfe5972adbcc4c590f8607ead"
+    },
+    "C15_lts_packet_bridge_metadata.json": {
+      "bytes": 377,
+      "sha256": "9f33b5a8ba589b1511308f7ea688d33a300be55670efdc2a305ea9ef15524e1b"
+    },
+    "C16_unimodular_shear_adversarial.json": {
+      "bytes": 868,
+      "sha256": "634bd71d092737ab01f1dcf42b0d68bc04bea3e962001684d821a3f537720cec"
+    }
+  },
+  "project": "erdos-107-happy-ending-packets",
+  "target": "Erdos107.erdos_107"
+}
